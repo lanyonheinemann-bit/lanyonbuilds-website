@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lanyon Builds — Bespoke Residential Construction, Miami</title>
+<meta name="description" content="I build residential projects of uncommon quality. Custom homes, high-end renovations, and owner's representation in Miami, Florida.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,500;1,600;1,700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --deep-green: #2A3C38;
+    --forest: #344B45;
+    --sage: #5C7A6F;
+    --cream: #E8E4DB;
+    --warm-white: #F2EFE8;
+    --light-sage: #C5D1C0;
+    --gold: #B8A472;
+    --dark: #1C2826;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  ::selection { background: var(--deep-green); color: var(--cream); }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-weight: 400;
+    color: var(--forest);
+    background: var(--warm-white);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Navigation ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 24px 48px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: all 0.4s ease;
+  }
+  nav.scrolled {
+    background: rgba(42, 60, 56, 0.97);
+    backdrop-filter: blur(12px);
+    padding: 16px 48px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.08);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 20px; letter-spacing: 0.08em; color: var(--cream); text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--light-sage); text-decoration: none; transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--cream); }
+  .nav-contact {
+    font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--cream); text-decoration: none;
+    border: 1px solid rgba(232,228,219,0.3); padding: 10px 24px; transition: all 0.3s;
+  }
+  .nav-contact:hover { background: var(--cream); color: var(--deep-green); }
+  .menu-toggle { display: none; background: none; border: none; cursor: pointer; padding: 8px; }
+  .menu-toggle span { display: block; width: 24px; height: 1.5px; background: var(--cream); margin: 6px 0; transition: all 0.3s; }
+
+  /* ── Hero ── */
+  .hero {
+    min-height: 100vh; background: var(--deep-green);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 40px 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 50% 40%, rgba(52, 75, 69, 0.5) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--sage); margin-bottom: 48px; position: relative;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif; font-weight: 800;
+    font-size: clamp(56px, 10vw, 120px); letter-spacing: 0.06em;
+    color: var(--cream); line-height: 1; margin-bottom: 8px; position: relative;
+  }
+  .hero-subtitle {
+    font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;
+    font-size: clamp(20px, 3.5vw, 36px); color: var(--light-sage); position: relative; margin-bottom: 48px;
+  }
+  .hero-line { width: 48px; height: 2px; background: var(--gold); margin-bottom: 48px; position: relative; }
+  .hero-body {
+    font-size: 16px; font-weight: 300; line-height: 1.8;
+    color: var(--light-sage); max-width: 560px; position: relative;
+  }
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    opacity: 0.4; animation: pulse 2s infinite;
+  }
+  .scroll-indicator span { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--sage); }
+  .scroll-indicator .arrow { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--sage), transparent); }
+  @keyframes pulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 0.7; } }
+
+  /* ── Sections ── */
+  .section { padding: 120px 48px; max-width: 1200px; margin: 0 auto; }
+  .section-wide { padding: 120px 48px; }
+  .section-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 4px;
+    text-transform: uppercase; color: var(--sage); margin-bottom: 20px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: clamp(32px, 4vw, 48px); color: var(--deep-green);
+    line-height: 1.15; margin-bottom: 32px; max-width: 720px;
+  }
+  .section-body { font-size: 17px; font-weight: 300; line-height: 1.85; color: var(--forest); max-width: 640px; }
+  .section-body p + p { margin-top: 20px; }
+  .gold-line { width: 40px; height: 2px; background: var(--gold); margin: 48px 0; }
+
+  /* ── Philosophy (split) ── */
+  .philosophy { display: grid; grid-template-columns: 1fr 1fr; min-height: 80vh; }
+  .philosophy-text {
+    background: var(--warm-white); padding: 100px 80px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .philosophy-visual {
+    background: var(--deep-green);
+    display: flex; align-items: center; justify-content: center; padding: 80px;
+  }
+  .philosophy-quote {
+    font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;
+    font-size: clamp(28px, 3vw, 40px); color: var(--cream);
+    line-height: 1.35; text-align: center; max-width: 400px;
+  }
+  .philosophy-quote .attribution {
+    display: block; font-family: 'Inter', sans-serif; font-style: normal;
+    font-size: 11px; font-weight: 500; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--sage); margin-top: 24px;
+  }
+
+  /* ── Services ── */
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; margin-top: 60px; border-top: 1px solid rgba(42,60,56,0.1);
+  }
+  .service-card {
+    padding: 48px 40px;
+    border-right: 1px solid rgba(42,60,56,0.1);
+    border-bottom: 1px solid rgba(42,60,56,0.1);
+    transition: background 0.4s;
+  }
+  .service-card:nth-child(3n) { border-right: none; }
+  .service-card:hover { background: rgba(42,60,56,0.03); }
+  .service-number {
+    font-family: 'Playfair Display', serif; font-weight: 700;
+    font-size: 48px; color: var(--light-sage); margin-bottom: 24px; line-height: 1;
+  }
+  .service-title {
+    font-family: 'Playfair Display', serif; font-weight: 600;
+    font-size: 22px; color: var(--deep-green); margin-bottom: 16px;
+  }
+  .service-body { font-size: 15px; font-weight: 300; line-height: 1.75; color: var(--forest); }
+
+  /* ── Portfolio ── */
+  .portfolio-section { background: var(--deep-green); padding: 120px 48px; }
+  .portfolio-section .section-label { color: var(--sage); }
+  .portfolio-section .section-title { color: var(--cream); margin: 0 auto 24px; text-align: center; }
+  .portfolio-section .section-body { color: var(--light-sage); margin: 0 auto; text-align: center; }
+
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 3px; margin-top: 60px; max-width: 1400px; margin-left: auto; margin-right: auto;
+  }
+  .portfolio-item {
+    aspect-ratio: 4/3; background: var(--forest);
+    display: flex; align-items: center; justify-content: center;
+    position: relative; overflow: hidden; cursor: pointer;
+  }
+  .portfolio-item img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform 0.6s ease, opacity 0.4s ease;
+  }
+  .portfolio-item:hover img { transform: scale(1.04); }
+  .portfolio-item .overlay {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 20px; background: linear-gradient(transparent, rgba(28,40,38,0.8));
+    opacity: 0; transition: opacity 0.4s;
+  }
+  .portfolio-item:hover .overlay { opacity: 1; }
+  .overlay-text {
+    font-size: 13px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--cream);
+  }
+  .placeholder-text {
+    font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--sage);
+  }
+
+  /* ── Approach ── */
+  .approach-bg { background: var(--cream); }
+  .approach-steps { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 60px; }
+  .approach-step { display: flex; gap: 24px; }
+  .step-num { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 56px; color: var(--light-sage); line-height: 1; flex-shrink: 0; }
+  .step-title { font-weight: 600; font-size: 16px; color: var(--deep-green); margin-bottom: 8px; letter-spacing: 0.02em; }
+  .step-body { font-size: 15px; font-weight: 300; line-height: 1.75; color: var(--forest); }
+
+  /* ── Motto ── */
+  .motto-strip { background: var(--cream); text-align: center; padding: 80px 40px; }
+  .motto-text {
+    font-family: 'Playfair Display', serif; font-weight: 400; font-style: italic;
+    font-size: clamp(24px, 3vw, 32px); color: var(--deep-green); letter-spacing: 0.03em;
+  }
+  .motto-sub { font-size: 11px; letter-spacing: 4px; text-transform: uppercase; color: var(--sage); margin-top: 12px; }
+
+  /* ── About ── */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; margin-top: 48px; }
+  .about-photo-area {
+    aspect-ratio: 3/4; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 2px; overflow: hidden;
+  }
+  .about-photo-area img { width: 100%; height: 100%; object-fit: cover; }
+  .about-text .about-name { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 28px; color: var(--deep-green); margin-bottom: 8px; }
+  .about-text .about-role { font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--sage); margin-bottom: 32px; }
+  .about-text .about-body { font-size: 16px; font-weight: 300; line-height: 1.85; color: var(--forest); }
+  .about-text .about-body p + p { margin-top: 16px; }
+
+  /* ── Contact ── */
+  .contact-section { background: var(--deep-green); padding: 120px 48px; }
+  .contact-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .contact-left .section-label { color: var(--sage); }
+  .contact-left .section-title { color: var(--cream); }
+  .contact-left .section-body { color: var(--light-sage); }
+  .contact-right { padding-top: 20px; }
+  .contact-detail { margin-bottom: 32px; }
+  .contact-detail-label { font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--sage); margin-bottom: 8px; }
+  .contact-detail-value { font-family: 'Playfair Display', serif; font-size: 20px; color: var(--cream); }
+  .contact-detail-value a { color: var(--cream); text-decoration: none; border-bottom: 1px solid rgba(232,228,219,0.2); transition: border-color 0.3s; }
+  .contact-detail-value a:hover { border-color: var(--cream); }
+
+  /* ── Contact Form ── */
+  .contact-form { display: flex; flex-direction: column; gap: 24px; margin-top: 12px; }
+  .form-group { display: flex; flex-direction: column; gap: 8px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .form-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase; color: var(--sage);
+  }
+  .form-input, .form-textarea {
+    background: rgba(232, 228, 219, 0.06);
+    border: 1px solid rgba(232, 228, 219, 0.15);
+    border-radius: 0;
+    padding: 14px 16px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px; font-weight: 300;
+    color: var(--cream);
+    transition: border-color 0.3s, background 0.3s;
+    outline: none;
+    width: 100%;
+  }
+  .form-input::placeholder, .form-textarea::placeholder { color: rgba(197, 209, 192, 0.4); }
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--gold);
+    background: rgba(232, 228, 219, 0.1);
+  }
+  .form-textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+  .form-select {
+    appearance: none; -webkit-appearance: none;
+    background: rgba(232, 228, 219, 0.06) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235C7A6F' stroke-width='1.5' fill='none'/%3E%3C/svg%3E") no-repeat right 16px center;
+    border: 1px solid rgba(232, 228, 219, 0.15);
+    border-radius: 0;
+    padding: 14px 40px 14px 16px;
+    font-family: 'Inter', -apple-system, sans-serif;
+    font-size: 15px; font-weight: 300;
+    color: var(--cream);
+    transition: border-color 0.3s, background 0.3s;
+    outline: none; cursor: pointer; width: 100%;
+  }
+  .form-select:focus { border-color: var(--gold); background-color: rgba(232, 228, 219, 0.1); }
+  .form-select option { background: var(--deep-green); color: var(--cream); }
+  .form-submit {
+    font-size: 12px; font-weight: 500; letter-spacing: 3px; text-transform: uppercase;
+    color: var(--deep-green); background: var(--cream);
+    border: 1px solid var(--cream); padding: 16px 32px;
+    cursor: pointer; transition: all 0.3s; align-self: flex-start;
+    font-family: 'Inter', -apple-system, sans-serif;
+  }
+  .form-submit:hover { background: transparent; color: var(--cream); }
+  .form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+  .form-success {
+    font-family: 'Playfair Display', serif; font-size: 22px; color: var(--cream);
+    line-height: 1.5; padding: 40px 0;
+  }
+  .form-success span { color: var(--gold); }
+  @media (max-width: 960px) { .form-row { grid-template-columns: 1fr; } }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--dark); padding: 48px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo { font-family: 'Playfair Display', serif; font-weight: 700; font-size: 16px; letter-spacing: 0.06em; color: var(--sage); }
+  .footer-right { display: flex; align-items: center; gap: 32px; }
+  .footer-link { font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--sage); text-decoration: none; transition: color 0.3s; }
+  .footer-link:hover { color: var(--cream); }
+  .footer-copy { font-size: 11px; color: rgba(92, 122, 111, 0.5); letter-spacing: 1px; }
+
+  /* ── Floating Badge ── */
+  .floating-badge {
+    position: fixed; bottom: 32px; right: 32px;
+    width: 80px; height: 80px; border-radius: 50%;
+    border: 1.5px solid var(--deep-green); background: var(--warm-white);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-decoration: none; transition: all 0.3s;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08); z-index: 50;
+  }
+  .floating-badge:hover { background: var(--deep-green); transform: scale(1.05); }
+  .floating-badge:hover .badge-letter,
+  .floating-badge:hover .badge-sub { color: var(--cream); }
+  .badge-letter { font-family: 'Playfair Display', serif; font-weight: 800; font-size: 24px; color: var(--deep-green); line-height: 1; transition: color 0.3s; }
+  .badge-sub { font-size: 6px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--deep-green); transition: color 0.3s; }
+
+  /* ── Entrance animations ── */
+  .fade-in {
+    opacity: 0; transform: translateY(48px);
+    transition: opacity 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  .section-label { opacity: 0; transform: translateX(-20px); transition: opacity 0.7s ease 0.15s, transform 0.7s ease 0.15s; }
+  .visible .section-label, .section-label.visible { opacity: 1; transform: translateX(0); }
+
+  .section-title { opacity: 0; transform: translateY(20px); transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s; }
+  .visible .section-title, .section-title.visible { opacity: 1; transform: translateY(0); }
+
+  .gold-line { transform: scaleX(0); transform-origin: left; transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.5s; }
+  .visible .gold-line { transform: scaleX(1); }
+
+  .section-body { opacity: 0; transition: opacity 0.9s ease 0.6s; }
+  .visible .section-body { opacity: 1; }
+
+  .service-card.fade-in { transform: translateY(60px) scale(0.97); }
+  .service-card.fade-in.visible { transform: translateY(0) scale(1); }
+
+  .portfolio-item {
+    opacity: 0; transform: translateY(40px) scale(0.95);
+    transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portfolio-item.visible { opacity: 1; transform: translateY(0) scale(1); }
+
+  .approach-step.fade-in { transform: translateX(-40px); }
+  .approach-step.fade-in.visible { transform: translateX(0); }
+
+  .philosophy-quote.fade-in { transform: translateY(0) scale(0.9); }
+  .philosophy-quote.fade-in.visible { transform: scale(1); }
+
+  /* ── Responsive ── */
+  @media (max-width: 960px) {
+    nav { padding: 20px 24px; }
+    nav.scrolled { padding: 14px 24px; }
+    .nav-links, .nav-contact { display: none; }
+    .menu-toggle { display: block; }
+    .section, .section-wide { padding: 80px 24px; }
+    .philosophy { grid-template-columns: 1fr; }
+    .philosophy-text { padding: 60px 24px; }
+    .philosophy-visual { padding: 60px 24px; min-height: 50vh; }
+    .services-grid { grid-template-columns: 1fr; }
+    .service-card { border-right: none; }
+    .approach-steps { grid-template-columns: 1fr; gap: 32px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 48px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; }
+    .footer-right { flex-direction: column; gap: 12px; }
+    .floating-badge { width: 64px; height: 64px; bottom: 20px; right: 20px; }
+    .badge-letter { font-size: 20px; }
+  }
+
+  /* ── Lightbox ── */
+  .lightbox {
+    position: fixed; inset: 0; z-index: 9999;
+    background: rgba(0,0,0,0.92);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+    cursor: zoom-out;
+  }
+  .lightbox.active { opacity: 1; pointer-events: all; }
+  .lightbox img {
+    max-width: 90vw; max-height: 88vh;
+    border-radius: 6px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+    transform: scale(0.92);
+    transition: transform 0.35s ease;
+  }
+  .lightbox.active img { transform: scale(1); }
+  .lightbox-caption {
+    position: absolute; bottom: 28px; left: 50%;
+    transform: translateX(-50%);
+    color: var(--cream); font-family: 'Inter', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.5px; opacity: 0.8;
+  }
+  .lightbox-close {
+    position: absolute; top: 24px; right: 32px;
+    color: var(--cream); font-size: 2rem; cursor: pointer;
+    opacity: 0.7; transition: opacity 0.2s;
+    background: none; border: none; font-family: inherit;
+  }
+  .lightbox-close:hover { opacity: 1; }
+  .lightbox-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    color: var(--cream); font-size: 2.5rem; cursor: pointer;
+    opacity: 0.6; transition: opacity 0.2s;
+    background: none; border: none; padding: 16px;
+    user-select: none;
+  }
+  .lightbox-nav:hover { opacity: 1; }
+  .lightbox-prev { left: 16px; }
+  .lightbox-next { right: 16px; }
+  .portfolio-item { cursor: zoom-in; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ NAVIGATION ═══════════ -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">LANYON</a>
+  <ul class="nav-links">
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#approach">Approach</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#contact" class="nav-contact">Get in Touch</a>
+  <button class="menu-toggle" onclick="document.querySelector('.nav-links').classList.toggle('show')">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero">
+  <div class="hero-label">Bespoke Residential Construction &nbsp;&middot;&nbsp; Miami</div>
+  <h1 class="hero-title">LANYON</h1>
+  <div class="hero-subtitle">Builds</div>
+  <div class="hero-line"></div>
+  <p class="hero-body">
+    Select projects. Total involvement. Extraordinary outcomes.<br>
+    I left volume behind to build things I'm proud of.
+  </p>
+  <div class="scroll-indicator">
+    <span>Scroll</span>
+    <div class="arrow"></div>
+  </div>
+</section>
+
+<!-- ═══════════ PHILOSOPHY ═══════════ -->
+<section class="philosophy" id="philosophy">
+  <div class="philosophy-text">
+    <div class="fade-in">
+      <div class="section-label">Philosophy</div>
+      <h2 class="section-title">The hardest thing to earn today is someone's undivided attention. When you hire me, you have mine.</h2>
+      <div class="gold-line"></div>
+      <div class="section-body">
+        <p>My grandfather was a general contractor. My uncle is a contractor. My father is a real estate investor. I grew up understanding that building things &mdash; and building them right &mdash; isn't just a profession. It's a way of seeing the world. After university and a short corporate career, I knew I belonged on jobsites, not in conference rooms. So I went to work with my family, building and operating a winery in Uruguay, then renovating properties across Florida, Pennsylvania, Nevada, and California before landing in Miami during one of the greatest real estate booms in U.S. history.</p>
+        <p>In Miami, I helped grow a small side business into a thriving construction firm &mdash; 40 employees, tens of millions in residential projects, and a pipeline running 30 jobs at a time. I was the one who built that. But the bigger it got, the clearer the tradeoff became. Every project only got inches of me. I was spread across so many jobs that none of them got what they actually needed &mdash; genuine ownership from someone who could integrate every component, hold every trade accountable, and care about every detail the way the client does.</p>
+        <p>The result was predictable: bloated budgets, missed details, and outcomes that didn't reflect what I'm capable of delivering. You don't get incredible outcomes without incredible people genuinely involved. Not managing from a desk. Not checking in once a week. Present. Hands-on. Making decisions that matter.</p>
+        <p>When I first went into the residential construction space, my grandfather told me something I've never forgotten. I was packing up and heading to Florida, and he said: <em>"It's not done until it's done. There is no in between."</em> That stuck with me. A project doesn't get 80% of your attention. It gets all of it, or it gets nothing.</p>
+        <p>So I built Lanyon Builds around the opposite model. One to two projects a year. My full attention on every one. No layers, no delegation of the things that matter. The only way to guarantee the standard is to be the one holding it &mdash; personally, on-site, from start to finish.</p>
+      </div>
+    </div>
+  </div>
+  <div class="philosophy-visual">
+    <div class="philosophy-quote fade-in">
+      "It's not done until it's done. There is no in between."
+      <span class="attribution">&mdash; My grandfather</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ SERVICES ═══════════ -->
+<section class="section" id="services">
+  <div class="fade-in">
+    <div class="section-label">What I Do</div>
+    <h2 class="section-title">Three ways I serve clients who demand the best.</h2>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-in">
+      <div class="service-number">01</div>
+      <h3 class="service-title">Custom Homes</h3>
+      <p class="service-body">Ground-up construction of single-family residences, from foundation through certificate of occupancy. I manage the full scope &mdash; permitting, procurement, scheduling, quality control &mdash; with direct, hands-on oversight throughout. Projects typically range from $1M to $5M+.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">02</div>
+      <h3 class="service-title">High-End Renovation</h3>
+      <p class="service-body">Major renovations of existing homes &mdash; structural modifications, full interior transformations, additions. Renovations demand even more attention than new builds. Existing conditions introduce complexity that requires experience and adaptive problem-solving at every turn.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="service-number">03</div>
+      <h3 class="service-title">Owner's Representation</h3>
+      <p class="service-body">Already in construction or preparing to build? I serve as your expert advocate. Quality oversight, budget monitoring, schedule management, and contractor accountability. I make sure your interests are protected and your vision is realized &mdash; exactly as designed.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ MOTTO ═══════════ -->
+<div class="motto-strip">
+  <div class="motto-text">"Aedificatum ad Perpetuum"</div>
+  <div class="motto-sub">Built to Endure</div>
+</div>
+
+<!-- ═══════════ PORTFOLIO ═══════════ -->
+<section class="portfolio-section" id="work">
+  <div class="fade-in" style="text-align: center;">
+    <div class="section-label">Selected Work</div>
+    <h2 class="section-title">The work speaks for itself.</h2>
+  </div>
+  <div class="portfolio-grid fade-in">
+    <!-- ROW 1 -->
+    <div class="portfolio-item">
+      <img src="images/Kitchen with water.jpg" alt="Oceanfront kitchen with marble countertops and floor-to-ceiling ocean views">
+      <div class="overlay"><span class="overlay-text">Kitchen &middot; Oceanfront Residence</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Pool.webp" alt="Modern pool with waterfall feature and outdoor living">
+      <div class="overlay"><span class="overlay-text">Exterior &middot; Pool &amp; Deck</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Art pop bath.webp" alt="Art deco bathroom with green marble and gold fixtures">
+      <div class="overlay"><span class="overlay-text">Bath &middot; Art Deco</span></div>
+    </div>
+    <!-- ROW 2 -->
+    <div class="portfolio-item">
+      <img src="images/new home.webp" alt="New construction home exterior with modern landscaping">
+      <div class="overlay"><span class="overlay-text">Exterior &middot; Front Elevation</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Living Room millwork.jpg" alt="Living room with Miami skyline sunset view and custom slatted media wall">
+      <div class="overlay"><span class="overlay-text">Living Room &middot; Custom Media Wall</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/master bath and closet.jpg" alt="Modern master bathroom with floating walnut vanity and walk-in closet">
+      <div class="overlay"><span class="overlay-text">Master Bath &middot; Walnut Vanity</span></div>
+    </div>
+    <!-- ROW 3 -->
+    <div class="portfolio-item">
+      <img src="images/Bedroom Millwork.jpg" alt="Custom walnut cabinetry with brass hardware and curved corner shelving">
+      <div class="overlay"><span class="overlay-text">Built-Ins &middot; Walnut &amp; Brass</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Pool 2.webp" alt="Pool and patio with modern minimalist home">
+      <div class="overlay"><span class="overlay-text">Exterior &middot; Backyard Living</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Master Bathroom.jpg" alt="Master bathroom with Calacatta marble tub surround and hexagonal light fixture">
+      <div class="overlay"><span class="overlay-text">Master Bath &middot; Marble &amp; Glass</span></div>
+    </div>
+    <!-- ROW 4 -->
+    <div class="portfolio-item">
+      <img src="images/Kitchen Living Room.jpg" alt="Open-plan kitchen and living area with walnut island and gold pendant lighting">
+      <div class="overlay"><span class="overlay-text">Kitchen &middot; Open Plan Living</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Closet Bedroom.jpg" alt="Hallway with custom laser-cut closet doors leading to primary bedroom">
+      <div class="overlay"><span class="overlay-text">Primary Suite &middot; Custom Doors</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/Bathroom.jpg" alt="Guest bathroom with textured white tile and rose gold fixtures">
+      <div class="overlay"><span class="overlay-text">Guest Bath &middot; Copper &amp; Walnut</span></div>
+    </div>
+    <!-- ROW 5 -->
+    <div class="portfolio-item">
+      <img src="images/Bedroom.png" alt="Bedroom with illuminated built-in shelving wall and hidden closet entry">
+      <div class="overlay"><span class="overlay-text">Bedroom &middot; Illuminated Millwork</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/built-in-shelving.png" alt="Custom built-in display shelving with integrated LED lighting">
+      <div class="overlay"><span class="overlay-text">Detail &middot; Built-In Shelving</span></div>
+    </div>
+    <div class="portfolio-item">
+      <img src="images/new home-1.webp" alt="New construction home front elevation">
+      <div class="overlay"><span class="overlay-text">Exterior &middot; Curb Appeal</span></div>
+    </div>
+  </div>
+  <p style="text-align: center; font-size: 0.85rem; color: var(--sage); margin-top: 24px; font-style: italic;">All photos from projects I personally managed and delivered prior to founding Lanyon Builds.</p>
+</section>
+
+<!-- ═══════════ APPROACH ═══════════ -->
+<section class="section-wide approach-bg" id="approach">
+  <div style="max-width: 1200px; margin: 0 auto;">
+    <div class="fade-in">
+      <div class="section-label">My Approach</div>
+      <h2 class="section-title">How I build differently.</h2>
+      <div class="section-body">
+        <p>Every project follows the same disciplined process. No shortcuts, no handoffs, no surprises.</p>
+      </div>
+    </div>
+    <div class="approach-steps">
+      <div class="approach-step fade-in">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <div class="step-title">Pre-Construction</div>
+          <p class="step-body">Before a single permit is pulled, I invest in understanding the project completely. Budgeting, constructability review, value engineering, and scheduling &mdash; all done before construction begins. No surprises start with no assumptions.</p>
+        </div>
+      </div>
+      <div class="approach-step fade-in">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <div class="step-title">Direct Presence</div>
+          <p class="step-body">The person who signed your contract is on your jobsite. Making decisions, inspecting work, coordinating trades, and solving problems in real-time. No project managers filtering information. Direct accountability. I'm the guy.</p>
+        </div>
+      </div>
+      <div class="approach-step fade-in">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <div class="step-title">Radical Transparency</div>
+          <p class="step-body">Real-time project portals, drone documentation, 3D scanning for as-builts. You see exactly where your project stands at every moment. Budget, schedule, quality &mdash; nothing is hidden, nothing is spun.</p>
+        </div>
+      </div>
+      <div class="approach-step fade-in">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <div class="step-title">Obsessive Finish</div>
+          <p class="step-body">The last 5% of a project is where most builders check out. It's where I lean in hardest. Every punch list item resolved. Every detail inspected. I don't hand over keys until the home meets my standard &mdash; which is higher than yours.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section class="section" id="about">
+  <div class="fade-in">
+    <div class="section-label">The Builder</div>
+    <div class="about-grid">
+      <div class="about-photo-area">
+        <img src="images/Lanyon the Builder.png" alt="Lanyon — Founder and Principal of Lanyon Builds">
+      </div>
+      <div class="about-text">
+        <h2 class="about-name">Lanyon</h2>
+        <div class="about-role">Founder &amp; Principal</div>
+        <div class="about-body">
+          <p>I've managed tens of millions of dollars in high-end residential construction in Miami. I know every trade, every material, every way a project can go sideways &mdash; and how to keep it on track. I've built relationships with the best subcontractors in South Florida, and I've earned the trust of clients and design professionals who don't tolerate anything less than exceptional.</p>
+          <p>I've also been on every side of the table. I've developed projects from scratch, invested in properties, and flipped homes myself. My years building and operating a winery in Uruguay gave me total fluency in Spanish &mdash; on my jobsites, I communicate directly with every laborer and every trade with zero ambiguity. That clarity shows up in the finished product.</p>
+          <p>I take on one to two projects a year. That's it. It's not a growth strategy &mdash; it's a quality strategy. If you want someone who treats your project like it's the only thing that matters, because it is &mdash; let's talk.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade-in">
+      <div class="section-label">Get in Touch</div>
+      <h2 class="section-title">Let's talk about what you're building.</h2>
+      <div class="section-body">
+        <p>I take on a limited number of projects each year. If you're planning a custom home, a significant renovation, or need an expert advocate during construction &mdash; start a conversation. The earlier I'm involved, the better the outcome.</p>
+      </div>
+    </div>
+    <div class="contact-right fade-in">
+      <form class="contact-form" id="contactForm" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="phone">Phone</label>
+            <input class="form-input" type="tel" id="phone" name="phone" placeholder="(305) 555-0000">
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="interest">I'm interested in</label>
+          <select class="form-select" id="interest" name="interest">
+            <option value="" disabled selected>Select a service</option>
+            <option value="custom-home">Custom Home Build</option>
+            <option value="renovation">High-End Renovation</option>
+            <option value="owners-rep">Owner's Representation</option>
+            <option value="consultation">General Consultation</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="message">Tell me about your project</label>
+          <textarea class="form-textarea" id="message" name="message" placeholder="Location, scope, timeline — whatever feels relevant." rows="5"></textarea>
+        </div>
+        <button class="form-submit" type="submit">Send Inquiry</button>
+      </form>
+      <div class="contact-detail" style="margin-top: 40px;">
+        <div class="contact-detail-label">Or reach me directly</div>
+        <div class="contact-detail-value"><a href="mailto:lanyon@lanyonbuilds.com">lanyon@lanyonbuilds.com</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer>
+  <div class="footer-logo">LANYON BUILDS</div>
+  <div class="footer-right">
+    <a href="#philosophy" class="footer-link">Philosophy</a>
+    <a href="#services" class="footer-link">Services</a>
+    <a href="#contact" class="footer-link">Contact</a>
+    <span class="footer-copy">&copy; 2026</span>
+  </div>
+</footer>
+
+<!-- ═══════════ FLOATING BADGE ═══════════ -->
+<a href="#" class="floating-badge">
+  <span class="badge-letter">L</span>
+  <span class="badge-sub">Builds</span>
+</a>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+  const nav = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { nav.classList.toggle('scrolled', window.scrollY > 80); });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Stagger portfolio tiles
+  const portfolioObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const items = entry.target.querySelectorAll('.portfolio-item');
+      items.forEach((item, i) => {
+        setTimeout(() => item.classList.add('visible'), i * 120);
+      });
+      portfolioObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.05 });
+  const grid = document.querySelector('.portfolio-grid');
+  if (grid) portfolioObs.observe(grid);
+
+  // Stagger approach steps
+  const stepsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const steps = entry.target.querySelectorAll('.approach-step');
+      steps.forEach((step, i) => {
+        setTimeout(() => step.classList.add('visible'), i * 200);
+      });
+      stepsObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  const stepsContainer = document.querySelector('.approach-steps');
+  if (stepsContainer) stepsObs.observe(stepsContainer);
+
+  // Stagger service cards
+  const cardsObs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      const cards = entry.target.querySelectorAll('.service-card');
+      cards.forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 150);
+      });
+      cardsObs.unobserve(entry.target);
+    });
+  }, { threshold: 0.1 });
+  const servicesGrid = document.querySelector('.services-grid');
+  if (servicesGrid) cardsObs.observe(servicesGrid);
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+</script>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close">&times;</button>
+  <button class="lightbox-nav lightbox-prev">&#8249;</button>
+  <button class="lightbox-nav lightbox-next">&#8250;</button>
+  <img src="" alt="">
+  <div class="lightbox-caption"></div>
+</div>
+<script>
+(function() {
+  const lb = document.getElementById('lightbox');
+  const lbImg = lb.querySelector('img');
+  const lbCap = lb.querySelector('.lightbox-caption');
+  const items = document.querySelectorAll('.portfolio-item');
+  let current = 0;
+
+  function open(i) {
+    current = i;
+    const img = items[i].querySelector('img');
+    const cap = items[i].querySelector('.overlay-text');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbCap.textContent = cap ? cap.textContent : '';
+    lb.classList.add('active');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function close() {
+    lb.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  function nav(dir) {
+    current = (current + dir + items.length) % items.length;
+    open(current);
+  }
+
+  items.forEach(function(item, i) {
+    item.addEventListener('click', function() { open(i); });
+  });
+
+  lb.addEventListener('click', function(e) {
+    if (e.target === lb) close();
+  });
+  lb.querySelector('.lightbox-close').addEventListener('click', close);
+  lb.querySelector('.lightbox-prev').addEventListener('click', function(e) { e.stopPropagation(); nav(-1); });
+  lb.querySelector('.lightbox-next').addEventListener('click', function(e) { e.stopPropagation(); nav(1); });
+
+  document.addEventListener('keydown', function(e) {
+    if (!lb.classList.contains('active')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') nav(-1);
+    if (e.key === 'ArrowRight') nav(1);
+  });
+})();
+</script>
+
+<!-- Contact Form Handler -->
+<script>
+(function() {
+  const form = document.getElementById('contactForm');
+  if (!form) return;
+
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    const btn = form.querySelector('.form-submit');
+    const originalText = btn.textContent;
+    btn.textContent = 'SENDING...';
+    btn.disabled = true;
+
+    const data = new FormData(form);
+
+    fetch(form.action, {
+      method: 'POST',
+      body: data,
+      headers: { 'Accept': 'application/json' }
+    }).then(function(response) {
+      if (response.ok) {
+        form.innerHTML = '<div class="form-success">Thank you.<br><span>I\'ll be in touch shortly.</span></div>';
+      } else {
+        btn.textContent = 'Something went wrong — try again';
+        btn.disabled = false;
+        setTimeout(function() { btn.textContent = originalText; }, 3000);
+      }
+    }).catch(function() {
+      btn.textContent = 'Connection error — try again';
+      btn.disabled = false;
+      setTimeout(function() { btn.textContent = originalText; }, 3000);
+    });
+  });
+})();
+</script>
+</body>
+</html>
